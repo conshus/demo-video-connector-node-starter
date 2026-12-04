@@ -26,7 +26,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Check for required env vars
-if (!process.env.VONAGE_APPLICATION_ID || !process.env.VONAGE_PRIVATE_KEY || !process.env.FAL_KEY) {
+if (!process.env.VONAGE_APPLICATION_ID || !process.env.VONAGE_PRIVATE_KEY) {
   console.error("Missing required environment variables. Please check your .env file.");
   process.exit(1);
 }

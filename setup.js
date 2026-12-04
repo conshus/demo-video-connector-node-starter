@@ -7,7 +7,7 @@ let vonage;
 const PORT = '3000';
 
 console.log('setup.js running...');
-if (process.env.VONAGE_APPLICATION_ID && process.env.VONAGE_PRIVATE_KEY) {
+if (process.env.VONAGE_API_KEY && process.env.VONAGE_PRIVATE_KEY) {
     console.log('Environment variables already set. Skipping setup.');
     process.exit();
 }
@@ -79,7 +79,14 @@ function createApp(appName) {
     vonage.applications.createApplication({
         name: appName,
         capabilities: {
-            video: {}
+            video: {
+                webhooks: {
+                    archive_status: {
+                        address: `https://${process.env.CODESPACE_NAME}-${PORT}.app.github.dev/api/archive/status`,
+                        active: true
+                    }
+                }
+            }
         }
     }).then((app) => {
         console.log('Application created with ID:', app.id);
@@ -90,11 +97,25 @@ function createApp(appName) {
             if (err) {
                 console.log('Error writing private key:', err);
                 process.exit(1);
+            } else {
+                console.log('Private key saved to private.key');
+                try {
+                    // convert private.key to base64
+                    console.log('Converting private key to base64...');
+                    const privateKey = fs.readFileSync(import.meta.dirname + '/private.key');
+                    const base64PrivateKey = privateKey.toString('base64');
+                    process.env.VONAGE_PRIVATE_KEY64 = base64PrivateKey;
+
+                    console.log('private key converted to base64');
+
+                    writeEnv();
+
+                } catch (error) {
+                    console.error('An error occurred:', error);
+                }
+
+
             }
-            console.log('Private key saved to private.key');
-            const privateKey = fs.readFileSync(import.meta.dirname + '/private.key');
-            process.env.VONAGE_PRIVATE_KEY64 = privateKey.toString('base64');
-            writeEnv();
         });
     }).catch((error) => {
         console.error('Error creating Application:', error);
