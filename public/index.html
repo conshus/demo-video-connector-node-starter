@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vonage Video Connector Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://video.standard.vonage.com/v2/js/opentok.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vonage Video Connector Playground</h1>
+            <div class="controls">
+                <input type="text" id="roomName" value="ascii-lab" placeholder="Room Name">
+                <button id="joinBtn">Start Camera &amp; Join</button>
+                <button id="connectorBtn" disabled>Start Video Connector</button>
+            </div>
+            <p id="statusMsg">Enter a room name and click "Start Camera &amp; Join" to begin.</p>
+        </header>
+
+        <main class="video-grid">
+            <section class="video-wrapper">
+                <h2>Your Camera (Input)</h2>
+                <div id="publisher" class="video-container"></div>
+            </section>
+
+            <section class="video-wrapper">
+                <h2>Video Connector (Server Output)</h2>
+                <div id="connector" class="video-container">
+                    <span class="placeholder" id="connectorPlaceholder">
+                        Start the Video Connector to see the server-processed stream here.
+                    </span>
+                </div>
+
+                <div class="effect-panel">
+                    <div class="effect-group">
+                        <h3>Video Effect (Server-Side)</h3>
+                        <div class="btn-row">
+                            <button class="effect-btn active" data-type="video" data-effect="ascii-green" disabled>CRT Green ASCII</button>
+                            <button class="effect-btn" data-type="video" data-effect="ascii-color" disabled>Color ASCII</button>
+                            <button class="effect-btn" data-type="video" data-effect="motion" disabled>Motion Ghost</button>
+                            <button class="effect-btn" data-type="video" data-effect="raw" disabled>Raw Echo</button>
+                        </div>
+                    </div>
+
+                    <div class="effect-group">
+                        <h3>Audio Effect (Use Headphones for Echo)</h3>
+                        <div class="btn-row">
+                            <button class="effect-btn active" data-type="audio" data-effect="mute" disabled>Muted</button>
+                            <button class="effect-btn" data-type="audio" data-effect="echo" disabled>Clean Echo</button>
+                            <button class="effect-btn" data-type="audio" data-effect="bitcrush" disabled>8-Bit Crush</button>
+                            <button class="effect-btn" data-type="audio" data-effect="robot" disabled>Robot</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
